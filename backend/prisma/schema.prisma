@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Perfil {
+  id        Int       @id @default(autoincrement())
+  nome      String    @unique @db.VarChar(50)
+  codigo    String    @unique @db.VarChar(30)
+  descricao String?   @db.VarChar(200)
+  ativo     Boolean   @default(true)
+  criadoEm  DateTime  @default(now()) @map("criado_em") @db.Timestamptz(6)
+  usuarios  Usuario[]
+  @@map("perfis")
+}
+
+model Usuario {
+  id            Int        @id @default(autoincrement())
+  nome          String     @db.VarChar(150)
+  email         String     @unique @db.VarChar(200)
+  senhaHash     String     @map("senha_hash") @db.VarChar(255)
+  perfilId      Int        @map("perfil_id")
+  ativo         Boolean    @default(true)
+  consentimento Boolean    @default(false)
+  criadoEm      DateTime   @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm  DateTime   @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+  contratos     Contrato[]
+  anexos        ContratoAnexo[]
+  perfil        Perfil     @relation(fields: [perfilId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([email], map: "idx_usuarios_email")
+  @@map("usuarios")
+}
+
+model TipoPessoa {
+  id        Int        @id @default(autoincrement())
+  codigo    String     @unique @db.VarChar(10)
+  descricao String     @db.VarChar(50)
+  contratos Contrato[]
+  @@map("tipos_pessoa")
+}
+
+model StatusContrato {
+  id        Int        @id @default(autoincrement())
+  codigo    String     @unique @db.VarChar(30)
+  descricao String     @db.VarChar(80)
+  contratos Contrato[]
+  @@map("status_contrato")
+}
+
+model Banco {
+  id        Int        @id @default(autoincrement())
+  codigo    String     @unique @db.VarChar(10)
+  nome      String     @db.VarChar(150)
+  ativo     Boolean    @default(true)
+  contratos Contrato[]
+  @@map("bancos")
+}
+
+model TaxaJuros {
+  id        Int        @id @default(autoincrement())
+  nome      String     @db.VarChar(100)
+  valor     Decimal    @db.Decimal(8, 4)
+  tipo      String     @db.VarChar(20)
+  descricao String?    @db.VarChar(200)
+  ativa     Boolean    @default(true)
+  criadoEm  DateTime   @default(now()) @map("criado_em") @db.Timestamptz(6)
+  contratos Contrato[]
+  @@map("taxas_juros")
+}
+
+model TaxaBancaria {
+  id             Int        @id @default(autoincrement())
+  taxaPercentual Decimal    @map("taxa_percentual") @db.Decimal(8, 4)
+  observacao     String?    @db.VarChar(200)
+  ativa          Boolean    @default(true)
+  dataInclusao   DateTime   @default(now()) @map("data_inclusao") @db.Timestamptz(6)
+  contratos      Contrato[]
+  @@map("taxas_bancarias")
+}
+
+model Configuracao {
+  id        Int      @id @default(autoincrement())
+  chave     String   @unique @db.VarChar(60)
+  valor     String   @db.VarChar(200)
+  descricao String?  @db.VarChar(200)
+  @@map("configuracoes")
+}
+
+model Contrato {
+  id                   Int            @id @default(autoincrement())
+  numero               String         @unique @db.VarChar(30)
+  tipoPessoaId         Int            @map("tipo_pessoa_id")
+  statusId             Int            @map("status_id")
+  operadorId           Int            @map("operador_id")
+  taxaJurosId          Int?           @map("taxa_juros_id")
+  taxaBancariaId       Int?           @map("taxa_bancaria_id")
+  aplicarTaxaBancaria  Boolean        @default(false) @map("aplicar_taxa_bancaria")
+
+  // Pessoa Física
+  nomeCompleto         String?        @map("nome_completo") @db.VarChar(200)
+  cpf                  String?        @db.VarChar(14)
+  rg                   String?        @db.VarChar(30)
+  rgOrgao              String?        @map("rg_orgao") @db.VarChar(30)
+
+  // Pessoa Jurídica
+  razaoSocial          String?        @map("razao_social") @db.VarChar(250)
+  cnpj                 String?        @db.VarChar(18)
+  representanteNome    String?        @map("representante_nome") @db.VarChar(200)
+  representanteCpf     String?        @map("representante_cpf") @db.VarChar(14)
+  representanteRg      String?        @map("representante_rg") @db.VarChar(30)
+  representanteRgOrgao String?        @map("representante_rg_orgao") @db.VarChar(30)
+
+  // Endereço
+  enderecRua           String?        @map("endereco_rua") @db.VarChar(250)
+  enderecoNumero       String?        @map("endereco_numero") @db.VarChar(20)
+  enderecoBairro       String?        @map("endereco_bairro") @db.VarChar(100)
+  enderecoCidade       String?        @map("endereco_cidade") @db.VarChar(100)
+  enderecoUf           String?        @map("endereco_uf") @db.VarChar(2)
+  enderecoCep          String?        @map("endereco_cep") @db.VarChar(9)
+
+  // Contato
+  telefone             String?        @db.VarChar(20)
+  email                String?        @db.VarChar(200)
+
+  // Dados Bancários
+  bancoId              Int?           @map("banco_id")
+  agencia              String?        @db.VarChar(10)
+  conta                String?        @db.VarChar(20)
+  tipoConta            String?        @map("tipo_conta") @db.VarChar(30)
+  operacao             String?        @db.VarChar(10)
+
+  // Dados Financeiros
+  valorCredito         Decimal        @map("valor_credito") @db.Decimal(15, 2)
+  numeroParcelas       Int            @map("numero_parcelas")
+  taxaMensal           Decimal        @map("taxa_mensal") @db.Decimal(8, 4)
+  taxaBancaria         Decimal        @default(0) @map("taxa_bancaria") @db.Decimal(10, 2)
+  parcelaBase          Decimal?       @map("parcela_base") @db.Decimal(15, 2)
+  encargoBancario      Decimal?       @map("encargo_bancario") @db.Decimal(15, 2)
+  valorParcela         Decimal        @map("valor_parcela") @db.Decimal(15, 2)
+  valorTotal           Decimal        @map("valor_total") @db.Decimal(15, 2)
+  finalidade           String?        @db.VarChar(500)
+
+  // Datas
+  dataContrato         DateTime       @map("data_contrato") @db.Date
+  criadoEm             DateTime       @default(now()) @map("criado_em") @db.Timestamptz(6)
+  atualizadoEm         DateTime       @default(now()) @updatedAt @map("atualizado_em") @db.Timestamptz(6)
+
+  banco         Banco?         @relation(fields: [bancoId],         references: [id], onDelete: NoAction, onUpdate: NoAction)
+  operador      Usuario        @relation(fields: [operadorId],       references: [id], onDelete: NoAction, onUpdate: NoAction)
+  status        StatusContrato @relation(fields: [statusId],         references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tipoPessoa    TipoPessoa     @relation(fields: [tipoPessoaId],     references: [id], onDelete: NoAction, onUpdate: NoAction)
+  taxaJuros     TaxaJuros?     @relation(fields: [taxaJurosId],      references: [id], onDelete: NoAction, onUpdate: NoAction)
+  taxaBancariaRef TaxaBancaria? @relation(fields: [taxaBancariaId],  references: [id], onDelete: NoAction, onUpdate: NoAction)
+  fiadores      Fiador[]
+  parcelas      Parcela[]
+  anexos        ContratoAnexo[]
+
+  @@index([cnpj],                map: "idx_contratos_cnpj")
+  @@index([cpf],                 map: "idx_contratos_cpf")
+  @@index([criadoEm(sort: Desc)],map: "idx_contratos_criado_em")
+  @@index([numero],              map: "idx_contratos_numero")
+  @@index([statusId],            map: "idx_contratos_status_id")
+  @@index([tipoPessoaId],        map: "idx_contratos_tipo_pessoa")
+  @@map("contratos")
+}
+
+model Parcela {
+  id                  Int       @id @default(autoincrement())
+  contratoId          Int       @map("contrato_id")
+  numero              Int
+  dataVenc            DateTime  @map("data_vencimento") @db.Date
+  valor               Decimal   @db.Decimal(15, 2)
+  pago                Boolean   @default(false)
+  dataPag             DateTime? @map("data_pagamento") @db.Date
+  // Campos de baixa
+  valorPago           Decimal?  @map("valor_pago") @db.Decimal(15, 2)
+  dataPagamentoReal   DateTime? @map("data_pagamento_real") @db.Date
+  observacaoPagamento String?   @map("observacao_pagamento") @db.VarChar(500)
+  contrato            Contrato  @relation(fields: [contratoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  @@index([contratoId], map: "idx_parcelas_contrato")
+  @@map("parcelas")
+}
+
+model Fiador {
+  id         Int      @id @default(autoincrement())
+  contratoId Int      @map("contrato_id")
+  nome       String   @db.VarChar(200)
+  cpf        String   @db.VarChar(14)
+  rg         String?  @db.VarChar(30)
+  rgOrgao    String?  @map("rg_orgao") @db.VarChar(30)
+  telefone   String?  @db.VarChar(20)
+  endereco   String?  @db.VarChar(400)
+  contrato   Contrato @relation(fields: [contratoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  @@map("fiadores")
+}
+
+model ContratoAnexo {
+  id           Int      @id @default(autoincrement())
+  contratoId   Int      @map("contrato_id")
+  nomeArquivo  String   @map("nome_arquivo") @db.VarChar(255)
+  nomeOriginal String   @map("nome_original") @db.VarChar(255)
+  caminho      String   @db.VarChar(500)
+  tipo         String   @default("contrato_assinado") @db.VarChar(50)
+  tamanho      Int?
+  criadoPor    Int?     @map("criado_por")
+  criadoEm    DateTime @default(now()) @map("criado_em") @db.Timestamptz(6)
+  contrato    Contrato  @relation(fields: [contratoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  usuario     Usuario?  @relation(fields: [criadoPor], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([contratoId], map: "idx_contratos_anexos_contrato")
+  @@map("contratos_anexos")
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Contrato {{NUMERO_CONTRATO}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.6;
+    background: #fff;
+    padding: 0 2mm;
+  }
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #1a5276;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .cabecalho img.brazao { height: 72px; width: auto; }
+  .cabecalho .titulo-centro {
+    flex: 1;
+    text-align: center;
+    padding: 0 12px;
+  }
+  .cabecalho .titulo-centro p { font-size: 8pt; color: #444; margin: 2px 0; font-weight: 500; }
+  .cabecalho .titulo-centro p.destaque {
+    font-size: 10.5pt; font-weight: 700; color: #1a5276;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .cabecalho img.seden { height: 38px; width: auto; }
+  .titulo-contrato {
+    text-align: center; font-size: 11pt; font-weight: 700;
+    color: #1a5276; text-transform: uppercase; letter-spacing: 0.8px;
+    margin: 10px 0 4px; border-bottom: 1px solid #bbb; padding-bottom: 6px;
+  }
+  .numero-contrato {
+    text-align: center; font-size: 9.5pt; color: #555; margin-bottom: 14px; font-weight: 600;
+  }
+  .intro { text-align: justify; margin-bottom: 12px; font-size: 10pt; }
+  .clausula { margin-bottom: 10px; }
+  .clausula-titulo {
+    font-weight: 700; font-size: 10pt; color: #1a5276;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .clausula p { text-align: justify; margin-bottom: 4px; font-size: 10pt; }
+  .clausula ul { margin-left: 18px; margin-bottom: 4px; }
+  .clausula li { text-align: justify; margin-bottom: 3px; font-size: 10pt; }
+  .paragrafo { margin-left: 12px; text-align: justify; margin-top: 4px; font-size: 10pt; }
+  .resumo-financeiro {
+    background: #f4f7fb; border: 1px solid #c5d4e8;
+    border-radius: 4px; padding: 8px 14px; margin: 10px 0;
+    display: table; width: 100%;
+  }
+  .resumo-row { display: table-row; }
+  .resumo-cell {
+    display: table-cell; padding: 4px 14px 4px 0;
+    width: 33%;
+  }
+  .resumo-cell label {
+    display: block; color: #1a5276; font-weight: 700;
+    font-size: 8pt; text-transform: uppercase;
+  }
+  .resumo-cell span { font-weight: 700; font-size: 10.5pt; color: #1a1a1a; }
+  .tabela-parcelas {
+    width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5pt;
+  }
+  .tabela-parcelas th {
+    background: #1a5276; color: #fff; padding: 5px 8px;
+    text-align: center; font-weight: 700; font-size: 9pt;
+  }
+  .tabela-parcelas td { padding: 4px 8px; text-align: center; border-bottom: 1px solid #ddd; }
+  .tabela-parcelas tr:nth-child(even) td { background: #f0f4f8; }
+  .fiador-section {
+    background: #fffbf0; border-left: 3px solid #e67e22;
+    padding: 6px 10px; margin: 8px 0; font-size: 10pt;
+  }
+  .assinaturas { margin-top: 28px; page-break-inside: avoid; }
+  .cidade-data { text-align: center; margin-bottom: 28px; font-size: 10.5pt; }
+  .linha-assin {
+    display: table; width: 100%; margin-bottom: 28px;
+  }
+  .bloco-assin { display: table-cell; text-align: center; width: 50%; padding: 0 20px; }
+  .linha-assin-hr { border-top: 1px solid #333; margin-bottom: 5px; }
+  .bloco-assin p { font-size: 9pt; font-weight: 700; color: #333; margin: 1px 0; }
+  .bloco-assin p.sub { font-weight: 400; font-size: 8.5pt; color: #555; }
+  .testemunhas-titulo {
+    font-weight: 700; font-size: 9.5pt; margin-bottom: 14px;
+    text-transform: uppercase; color: #1a5276;
+  }
+  .rodape {
+    margin-top: 20px; border-top: 1px solid #ccc; padding-top: 6px;
+    text-align: center; font-size: 8pt; color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cabecalho">
+    <img class="brazao" src="{{IMG_BRAZAO}}" alt="Brasao">
+    <div class="titulo-centro">
+      <p>PREFEITURA MUNICIPAL DE PARAUAPEBAS</p>
+      <p class="destaque">Banco do Povo de Parauapebas</p>
+      <p>Fundo Municipal para Geracao de Emprego e Renda</p>
+      <p>CNPJ: 22.980.999/0001-15</p>
+    </div>
+    <img class="seden" src="{{IMG_SEDEN}}" alt="SEDEN">
+  </div>
+
+  <div class="titulo-contrato">Instrumento Particular de Contrato de Abertura de Credito</div>
+  <div class="numero-contrato">N&ordm; {{NUMERO_CONTRATO}}</div>
+
+  <div class="intro">
+    <p>Pelo presente instrumento particular de <strong>CONTRATO DE ABERTURA DE CREDITO</strong>, que celebram entre si, de um lado a <strong>PREFEITURA MUNICIPAL DE PARAUAPEBAS</strong>, pessoa juridica de direito publico interno, inscrita no <strong>CNPJ 22.980.999/0001-15</strong>, com sua sede localizada no Morro dos Ventos, Quadra Especial S/N&ordm;, Bairro Beira Rio II, Parauapebas &ndash; Para, devidamente representada pela Coordenadoria Geral do Fundo Municipal para Geracao de Emprego e Renda &ndash; <strong>BANCO DO POVO DE PARAUAPEBAS</strong>, doravante simplesmente denominada de <strong>FINANCIADORA</strong>, e de outro lado <strong>{{NOME_CONTRATANTE}}</strong>, {{DOC_CONTRATANTE}}{{REPRESENTACAO}}, localizado(a) a <strong>{{ENDERECO}}</strong>, em {{CIDADE}}&ndash;PA{{TELEFONE_TRECHO}}, aqui denominado(a) simplesmente de <strong>FINANCIADO(A)</strong>, tem entre si por justo e combinado o presente contrato, mediante as clausulas e condicoes seguintes, que mutua e reciprocamente outorgam e aceitam, a saber:</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Primeira &ndash; Natureza e Valor do Credito</div>
+    <p>A <strong>FINANCIADORA</strong> concede ao(a) <strong>FINANCIADO(A)</strong>, por este instrumento, um credito unico no valor de <strong>R$ {{VALOR_CREDITO}}</strong>, destinado a <strong>{{FINALIDADE}}</strong>, oriundos do fundo constituido alocado na conta corrente n&ordm; 202083-0, Agencia 117-1, Banco da Amazonia, que sera desembolsado em parcela unica apos analise do comite de credito, diretamente ao(a) cliente <strong>{{NOME_CONTRATANTE}}</strong>, no {{DADOS_BANCARIOS}}.</p>
+  </div>
+
+  <div class="resumo-financeiro">
+    <div class="resumo-row">
+      <div class="resumo-cell"><label>Valor do Credito</label><span>R$ {{VALOR_CREDITO}}</span></div>
+      <div class="resumo-cell"><label>N&ordm; de Parcelas</label><span>{{NUMERO_PARCELAS}}x</span></div>
+      <div class="resumo-cell"><label>Valor da Parcela</label><span>R$ {{VALOR_PARCELA}}</span></div>
+    </div>
+    <div class="resumo-row">
+      <div class="resumo-cell"><label>Taxa Mensal</label><span>{{TAXA_MENSAL}}% a.m.</span></div>
+      <div class="resumo-cell"><label>Taxa Bancaria/Parcela</label><span>R$ {{TAXA_BANCARIA}}</span></div>
+      <div class="resumo-cell"><label>Valor Total</label><span>R$ {{VALOR_TOTAL}}</span></div>
+    </div>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Segunda &ndash; Amortizacao / Forma de Pagamento</div>
+    <p>O(A) <strong>FINANCIADO(A)</strong> pagara o valor do credito em <strong>{{NUMERO_PARCELAS}} ({{NUMERO_PARCELAS_EXTENSO}}) parcelas</strong>, conforme cronograma:</p>
+    <table class="tabela-parcelas">
+      <thead><tr><th>Parcela</th><th>Vencimento</th><th>Valor</th><th>Situacao</th></tr></thead>
+      <tbody>{{LINHAS_PARCELAS}}</tbody>
+    </table>
+    <p>Perfazendo um total de <strong>R$ {{VALOR_TOTAL}}</strong>, correspondendo a amortizacao do credito acrescido dos encargos financeiros e taxas bancarias.</p>
+    <p class="paragrafo"><strong>PARAGRAFO UNICO.</strong> Os pagamentos das prestacoes deverao ser efetuados atraves de boleto bancario, pagavel em qualquer agencia do Banco da Amazonia, na Conta Corrente 202083-0, Agencia 117-1, em nome da PREFEITURA MUNICIPAL DE PARAUAPEBAS &ndash; BANCO DO POVO DE PARAUAPEBAS.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Terceira &ndash; Dos Encargos Financeiros</div>
+    <p>Sobre o credito mencionado na Clausula Primeira incidirao encargos financeiros de <strong>{{TAXA_MENSAL}}% ({{TAXA_MENSAL}} por cento) ao mes</strong>, segundo a taxa Selic do mes vigente, mais <strong>R$ {{TAXA_BANCARIA}}</strong> por parcela de taxa bancaria.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Quarta &ndash; Das Penalidades</div>
+    <p>Em caso de inadimplencia no pagamento das prestacoes descritas na Clausula Segunda, sera cobrada <strong>multa de 2% (dois por cento)</strong>, mais <strong>juros de mora de 2% (dois por cento) ao mes</strong> sobre o valor da parcela, respondendo o(a) cliente pelas despesas de cobranca e demais encargos.</p>
+    <p class="paragrafo"><strong>PARAGRAFO PRIMEIRO:</strong> As despesas decorrentes de atividades de cobranca necessarias para a recuperacao dos recursos objeto deste Contrato incorporar-se-ao ao montante total devido pelo FINANCIADO(A).</p>
+    <p class="paragrafo"><strong>PARAGRAFO SEGUNDO:</strong> As multas e juros definidos no caput desta Clausula incidirao sobre os valores monetariamente atualizados.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Quinta &ndash; Dos Direitos do Financiado</div>
+    <ul>
+      <li>Receber os recursos da <strong>FINANCIADORA</strong> nos valores e datas estabelecidos no presente contrato;</li>
+      <li>Receber informacoes necessarias sobre a correta aplicacao dos recursos.</li>
+    </ul>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Sexta &ndash; Obrigacoes do Financiado</div>
+    <p>Durante a vigencia deste contrato, o(a) <strong>FINANCIADO(A)</strong> obriga-se:</p>
+    <ul>
+      <li>I &ndash; Efetuar o pagamento das prestacoes na data e forma estabelecidas;</li>
+      <li>II &ndash; Aplicar os recursos de acordo com a finalidade para a qual foi concedido o credito;</li>
+      <li>III &ndash; Aceitar o acompanhamento da <strong>FINANCIADORA</strong>, ou de pessoas por ela indicadas, da aplicacao do credito, dando inteiro acesso as dependencias de seu estabelecimento e de seus registros contabeis;</li>
+      <li>IV &ndash; Enviar a <strong>FINANCIADORA</strong>, sempre que solicitado, as informacoes contabeis e financeiras com apuracao de resultados;</li>
+      <li>V &ndash; Afixar no ponto comercial, em local de ampla visibilidade publica, cartazes e adesivos com informacoes relacionadas ao <strong>BANCO DO POVO DE PARAUAPEBAS</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Setima &ndash; Nao Exercicio dos Direitos</div>
+    <p>O nao exercicio por parte da FINANCIADORA de quaisquer direitos ou faculdades que lhes sao assegurados, assim como qualquer tolerancia para os FINANCIADOS, nao implicara em renuncia destes direitos e faculdades, que poderao ser exercidos a qualquer tempo.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Oitava &ndash; Do Registro no Servico de Protecao ao Credito</div>
+    <p>Em conformidade com a Legislacao vigente, os FINANCIADOS declaram estarem cientes de que o atraso nos pagamentos implicara em registro junto aos Servicos de Protecao ao Credito. A exclusao do(s) FINANCIADO(S) do Servico de Protecao ao Credito, em caso de negociacao da divida em atraso, dar-se-a unicamente apos o pagamento da primeira parcela da negociacao, em ate 5 (cinco) dias uteis.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Nona &ndash; Da Rescisao Contratual</div>
+    <p>O presente contrato podera ser rescindido havendo descumprimento de quaisquer obrigacoes contratuais, ou ainda, se o(a) FINANCIADO(A) for declarado falido, requerer concordata ou se tornar insolvente, com imediata exigibilidade das parcelas vencidas e vincendas, obedecido o disposto nos arts. 17 e seguintes do Decreto n&ordm; 155, de 16 de abril de 2007.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Decima &ndash; Da Carencia para Pagamento do Credito</div>
+    <p>Os prazos de carencia e reembolso dos creditos destinados a investimentos fixos obedeceerao ao disposto da Lei Transitoria n&ordm; 4.886, de 06 de abril de 2026.</p>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Decima Primeira &ndash; Obrigacoes Diversas</div>
+    <p>Durante a vigencia deste Contrato, o(a) FINANCIADO(A) sera obrigado(a) a:</p>
+    <ul>
+      <li>I &ndash; Aceitar o acompanhamento da <strong>FINANCIADORA</strong>, ou de pessoas por ela indicadas, da aplicacao do credito;</li>
+      <li>II &ndash; Comunicar imediatamente a <strong>FINANCIADORA</strong> em caso de falecimento ou mudanca de endereco do FINANCIADO.</li>
+    </ul>
+  </div>
+
+  <div class="clausula">
+    <div class="clausula-titulo">Clausula Decima Segunda &ndash; Do Foro</div>
+    <p>As partes elegem, de comum acordo, com renuncia a qualquer outro, por mais privilegiado que seja, o foro da cidade de <strong>Parauapebas</strong> para dirimir as questoes decorrentes do presente contrato. E por estarem justos e contratados, assinam o presente instrumento em 02 (duas) vias de igual teor e forma, na presenca de 02 (duas) testemunhas que igualmente o assinam.</p>
+  </div>
+
+  {{FIADOR_SECTION}}
+
+  <div class="assinaturas">
+    <div class="cidade-data">{{CIDADE}}-PA, {{DATA_CONTRATO}}.</div>
+    <div class="linha-assin">
+      <div class="bloco-assin">
+        <div class="linha-assin-hr"></div>
+        <p>PREFEITURA MUNICIPAL DE PARAUAPEBAS</p>
+        <p class="sub">Coordenadoria Geral do Fundo Municipal</p>
+        <p class="sub">BANCO DO POVO DE PARAUAPEBAS &mdash; FINANCIADORA</p>
+      </div>
+      <div class="bloco-assin">
+        <div class="linha-assin-hr"></div>
+        <p>{{NOME_CONTRATANTE}}</p>
+        <p class="sub">{{DOC_CONTRATANTE}}</p>
+        <p class="sub">FINANCIADO(A)</p>
+      </div>
+    </div>
+    <p class="testemunhas-titulo">Testemunhas:</p>
+    <div class="linha-assin">
+      <div class="bloco-assin">
+        <div class="linha-assin-hr"></div>
+        <p>Testemunha 1</p><p class="sub">CPF: ___.___.___-__</p>
+      </div>
+      <div class="bloco-assin">
+        <div class="linha-assin-hr"></div>
+        <p>Testemunha 2</p><p class="sub">CPF: ___.___.___-__</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape">
+    Banco do Povo de Parauapebas &bull; Prefeitura Municipal de Parauapebas &bull; CNPJ 22.980.999/0001-15 &bull; Contrato N&ordm; {{NUMERO_CONTRATO}} &bull; Emitido em {{DATA_CONTRATO_BR}}
+  </div>
+
+</div>
+</body>
+</html>

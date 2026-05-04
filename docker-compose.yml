@@ -1,0 +1,22 @@
+services:
+  banco_povo_backend:
+    build:
+      context: ./backend
+    container_name: banco_povo_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3001:3001"
+
+  banco_povo_frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://apps.parauapebas.pa.gov.br/:3001
+    container_name: banco_povo_frontend
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    depends_on:
+      - banco_povo_backend
